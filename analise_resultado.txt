@@ -1,0 +1,45 @@
+1. O que representa o espectro de Fourier?
+O espectro de magnitude de Fourier (Painel 2) representa a distribuição das frequências espaciais contidas 
+na imagem original. 
+No centro do espectro rotacionado (dft_shift), localiza-se a frequência zero (DC), que corresponde 
+à intensidade média da imagem. A medida que nos recuando do centro, as frequências aumentam:
+
+1.1 Frequências Baixas (Centro Brilhante): Representam as formas broad, áreas de intensidade uniforme 
+e a estrutura geral da imagem. O brilho central intenso no Painel 2 mostra que a maior parte da energia 
+da imagem de Lena está concentrada nas frequências baixas.
+
+1.2 Frequências Altas (Eixos e Padrões Periféricos): Representam os detalhes finos, bordas nítidas, 
+texturas rápidas e ruído. Os "raios" e padrões que se estendem do centro para a periferia mostram 
+a orientação e a força dessas bordas na imagem (como as linhas do chapéu).
+
+2. Explique o impacto visual e quais frequências foram removidas ou preservadas por cada filtro
+Passa-Baixa ideal (r=50): o resultado da imagem 4, fica um pouco borrada e suavizada, em traços mais finos
+como nas penas que estão presente no chapéu, por exemplo, são perdidos. Frequências baixas preservadas: 
+dentro de um circulo central com raio 50 pixels. 
+Frequências removidas: todas fora do circulo, como as bordas, detalhes finos.
+
+Passa-Alta ideal (r=50): O resultado da imagem 6 apenas mostra texturas e bordas, o fundo fica cinza
+em intensidade neutra. Apenas os contornos do rosto e chapéu são visíveis. Frequências altas preservadas:
+Frequências altas fora do circulo central foram mantidas. Frequências baixas removidas: dentro do circulo
+central, frequência baixa e média foram retiradas.
+
+Rejeita-Banda ideal (r_int=20,r_ext=60): Na imagem 8 são removidas as texturas especificas que ficam nesta
+frequência. O efeito é mais visível como um simplificação seletiva em areas de padrões de frequência média
+como as penas da imagem, a texturas do tecido do chapeu, sem o desfoque. Frequências preservadas: 
+as muito baixas e as altas (r<20) e (r>60). Frequências removidas: as médias entre r=20 e r=60.
+
+3. Comparação entre os filtros e qual produziu o melhor resultado
+Filtro Passa-Baixa X Rejeita-Banda: Ambos retiram informações da imagem, o LPF remove todas as frequências
+altas, desfocando tudo e comprometendo a nitidez para se visualizar. Ja o Rejeita-Banda remove um padrao 
+de texturas, tendo mais nitidez geral para visualizar.
+Filtro Passa-Alta: ele é o oposto do LPF, servindo mais para visualizar as bordas, realçar os detalhes 
+da imagem.
+
+4.Qual filtro produziu o melhor resultado?
+Não tem um "melhor" filtro, depende do seu objetivo com a imagem em questão. Se quer suavizar e tirar
+a granulação (os ruídos) o Filtro Passa-Baixa(LPF) cumpre melhor a função em borrar as texturas.
+Para obter uma melhor qualidade visual removendo as texturas indesejadas(sem o borramento global da imagem)
+o que melhor reproduz esse resultado é o Filtro Rejeita-Banda. Ele é superior da filtragem de dominio da 
+frequência em relação os filtros de desfoque usando média. Remove seletivamente os artefatos de texturas
+especificas como as do chapeu por exemplo, mantendo o rosto nítido ainda, tendo assim uma flexibilidade 
+técnica de uso melhor. 
